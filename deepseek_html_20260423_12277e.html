@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ZentriX - Servidor profesional de Minecraft. Únete a una experiencia única con modos Survival, KitPvP, Creative y Skyblock. Comunidad activa y rendimiento premium.">
+    <meta name="keywords" content="Minecraft, servidor Minecraft, ZentriX, Survival, KitPvP, Skyblock, Creative">
+    <title>ZentriX | Servidor de Minecraft</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-primary: #050507;
+            --bg-secondary: #0d0d12;
+            --bg-card: #111116;
+            --purple: #7c3aed;
+            --purple-light: #a855f7;
+            --purple-glow: #c084fc;
+            --purple-dark: #5b21b6;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --border: #1f1f2e;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 20px rgba(124, 58, 237, 0.2);
+            --success: #4ade80;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0a0a0c;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #e5e5e5;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        .container {
+            width: min(1200px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        a, button {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            font-family: inherit;
+            text-align: center;
+            min-height: 48px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+            background: linear-gradient(135deg, var(--purple-light), var(--purple));
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--purple);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(124, 58, 237, 0.1);
+            border-color: var(--purple-light);
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 7, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 78px;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, var(--purple-light));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo span {
+            color: var(--purple);
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple-light);
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-overlay {
+            display: none;
+        }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 88px 0 64px;
+        }
+
+        .badge {
+            background: rgba(124, 58, 237, 0.12);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--purple-light);
+            margin-bottom: 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero h2 {
+            font-size: clamp(2.1rem, 6vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            max-width: 800px;
+            background: linear-gradient(to bottom, #fff, var(--purple-glow));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.08rem;
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: 22px auto;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 36px;
+            width: 100%;
+        }
+
+        .ip-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            border: 1px solid var(--border);
+            max-width: 100%;
+        }
+
+        .ip-code {
+            background: var(--bg-primary);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--purple-light);
+            letter-spacing: 0.5px;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--purple);
+            padding: 10px 18px;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            min-height: 42px;
+        }
+
+        .copy-btn:hover {
+            background: var(--purple);
+            color: white;
+            border-color: var(--purple);
+        }
+
+        .copy-feedback {
+            margin-top: 14px;
+            font-size: 0.9rem;
+            color: var(--success);
+            min-height: 1.2em;
+        }
+
+        .version-text {
+            font-size: 0.8rem;
+            margin-top: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        section[id] {
+            scroll-margin-top: 90px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h3 {
+            font-size: clamp(1.7rem, 4vw, 2rem);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .underline {
+            width: 60px;
+            height: 3px;
+            background: var(--purple);
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--purple);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(124, 58, 237, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .card-icon i {
+            font-size: 28px;
+            color: var(--purple-light);
+        }
+
+        .card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        /* Modes */
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .mode-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            border-left: 4px solid var(--purple);
+            transition: 0.2s;
+        }
+
+        .mode-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mode-card h4 i {
+            color: var(--purple);
+        }
+
+        .mode-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Stats */
+        .stats-container {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 48px 32px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-item h4 {
+            font-size: clamp(1.9rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: var(--purple-light);
+        }
+
+        .stat-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        /* Join */
+        .join-box {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));
+            border-radius: 32px;
+            padding: 56px 40px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .join-icon {
+            font-size: 2.5rem;
+            color: var(--purple);
+            margin-bottom: 16px;
+        }
+
+        .join-title {
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+            margin-bottom: 8px;
+        }
+
+        .join-subtitle {
+            color: var(--text-secondary);
+        }
+
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 32px 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            padding: 14px 18px;
+            border-radius: 14px;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: var(--purple);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .join-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .gift-text {
+            margin-top: 32px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border);
+            padding: 48px 0 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            max-width: 260px;
+            margin-top: 12px;
+        }
+
+        .footer-links h5,
+        .footer-social h5 {
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--purple);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            transition: color 0.2s;
+        }
+
+        .social-icons a:hover {
+            color: var(--purple);
+        }
+
+        .footer-social p {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            word-break: break-word;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .grid-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .modes-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 860px) {
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            .navbar .btn-primary.desktop-cta {
+                display: none;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 79px;
+                right: -100%;
+                width: min(320px, 84vw);
+                height: calc(100dvh - 79px);
+                background: rgba(8, 8, 12, 0.98);
+                border-left: 1px solid var(--border);
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                padding: 28px 24px;
+                gap: 20px;
+                transition: right 0.3s ease;
+                z-index: 1001;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1rem;
+                width: 100%;
+            }
+
+            .mobile-menu-cta {
+                display: inline-flex !important;
+                width: 100%;
+                margin-top: 8px;
+            }
+
+            .menu-overlay.active {
+                display: block;
+                position: fixed;
+                inset: 79px 0 0 0;
+                background: rgba(0,0,0,0.45);
+                z-index: 1000;
+            }
+        }
+
+        @media (min-width: 861px) {
+            .mobile-menu-cta {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: min(1200px, calc(100% - 24px));
+            }
+
+            .hero {
+                padding: 64px 0 48px;
+            }
+
+            .hero p {
+                font-size: 0.98rem;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                align-items: stretch;
+                max-width: 360px;
+            }
+
+            .cta-group .btn {
+                width: 100%;
+            }
+
+            .ip-card {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .copy-btn {
+                width: 100%;
+            }
+
+            .section {
+                padding: 56px 0;
+            }
+
+            .join-box {
+                padding: 36px 20px;
+                border-radius: 24px;
+            }
+
+            .steps {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .step {
+                justify-content: flex-start;
+                text-align: left;
+            }
+
+            .join-actions {
+                flex-direction: column;
+                align-items: stretch;
+                max-width: 340px;
+                margin-inline: auto;
+                margin-top: 16px;
+            }
+
+            .join-actions .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .logo h1 {
+                font-size: 1.45rem;
+            }
+
+            .logo span {
+                font-size: 0.75rem;
+            }
+
+            .hero h2 {
+                font-size: 1.9rem;
+            }
+
+            .badge {
+                font-size: 0.74rem;
+                padding: 6px 12px;
+            }
+
+            .grid-4,
+            .modes-grid,
+            .stats-container,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card,
+            .mode-card {
+                padding: 22px 18px;
+            }
+
+            .stats-container {
+                padding: 28px 18px;
+            }
+
+            .section-header {
+                margin-bottom: 32px;
+            }
+
+            .footer-grid {
+                gap: 28px;
+            }
+
+            .footer-brand p {
+                max-width: none;
+            }
+
+            .copyright {
+                font-size: 0.74rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <h1>ZentriX</h1>
+                <span></span>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#caracteristicas">Características</a></li>
+                <li><a href="#modos">Modos</a></li>
+                <li><a href="#servidor">Servidor</a></li>
+                <li><a href="#unirse">Conectar</a></li>
+                <li>
+                    <a href="#unirse" class="btn btn-primary mobile-menu-cta">
+                        <i class="fas fa-play"></i> Jugar Ahora
+                    </a>
+                </li>
+            </ul>
+
+            <a href="#unirse" class="btn btn-primary desktop-cta">
+                <i class="fas fa-play"></i> Jugar Ahora
+            </a>
+        </nav>
+    </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<main>
+    <section id="inicio">
+        <div class="container">
+            <div class="hero">
+                <div class="badge">
+                    <i class="fas fa-crown"></i> Servidor Minecraft 1.20+
+                </div>
+
+                <h2>BIENVENIDO A ZENTRIX</h2>
+
+                <p>
+                    Únete a una comunidad donde la calidad y el rendimiento se combinan.
+                    ZentriX te ofrece modos únicos, estabilidad y un equipo comprometido.
+                </p>
+
+                <div class="cta-group">
+                    <a href="#unirse" class="btn btn-primary">
+                        <i class="fas fa-server"></i> Conectar ahora
+                    </a>
+                    <a href="#modos" class="btn btn-outline">
+                        <i class="fas fa-compass"></i> Explorar modos
+                    </a>
+                </div>
+
+                <div class="ip-card">
+                    <span><i class="fas fa-ethernet"></i> IP del servidor:</span>
+                    <span class="ip-code" id="serverIp">play.zentrixmc.net</span>
+                    <button class="copy-btn" id="copyIpBtn">
+                        <i class="far fa-copy"></i> Copiar
+                    </button>
+                </div>
+
+                <div class="copy-feedback" id="copyFeedback"></div>
+
+                <p class="version-text">
+                    <i class="fas fa-code-branch"></i>
+                    Compatible Java 1.20.x - 1.21.x · Bedrock (Port 19132)
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="caracteristicas" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h3>¿Por qué ZentriX?</h3>
+                <p>Calidad, innovación y una comunidad excepcional</p>
+                <div class="underline"></div>
+            </div>
+
+            <div class="grid-4">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <h4>Rendimiento óptimo</h4>
+                    <p>Hardware dedicado y baja latencia para una experiencia sin interrupciones.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Anti-Cheat profesional</h4>
+                    <p>Juego justo garantizado con nuestro sistema avanzado de protección.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <h4>Comunidad activa</h4>
+                    <p>Eventos semanales, torneos y staff disponible 24/7 para asistirte.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-gem"></i></div>
+                    <h4>Sistema de progresión</h4>
+                    <p>Rangos, logros y recompensas exclusivas para los jugadores más leales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="modos" class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h3>Modos de juego</h3>
+                <p>Encuentra tu estilo y comienza la aventura</p>
+                <div class="underline"></div>
+            </div>
+
+            <div class="modes-grid">
+                <div class="mode-card">
+                    <h4><i class="fas fa-tree"></i> Survival</h4>
+                    <p>Economía sólida, protección de claims, misiones y comunidad amigable.</p>
+                </div>
+
+                <div class="mode-card">
+                    <h4><i class="fas fa-fist-raised"></i> KitPvP</h4>
+                    <p>Arenas emocionantes, rankings y habilidades personalizadas.</p>
+                </div>
+
+                <div class="mode-card">
+                    <h4><i class="fas fa-cloud-moon"></i> Skyblock</h4>
+                    <p>Islas flotantes, desafíos únicos y generadores mejorables.</p>
+                </div>
+
+                <div class="mode-card">
+                    <h4><i class="fas fa-paintbrush"></i> Creative</h4>
+                    <p>Plot protegido, WorldEdit y construcciones ilimitadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servidor" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h3>Servidor en cifras</h3>
+                <p>Estadísticas que respaldan nuestra calidad</p>
+                <div class="underline"></div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-item">
+                    <h4 id="onlinePlayers">0</h4>
+                    <p><i class="fas fa-user"></i> Jugadores online</p>
+                </div>
+                <div class="stat-item">
+                    <h4>99.9%</h4>
+                    <p><i class="fas fa-chart-line"></i> Uptime mensual</p>
+                </div>
+                <div class="stat-item">
+                    <h4>+2.300</h4>
+                    <p><i class="fab fa-discord"></i> Miembros Discord</p>
+                </div>
+                <div class="stat-item">
+                    <h4>50+</h4>
+                    <p><i class="fas fa-calendar-alt"></i> Eventos realizados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="unirse" class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="join-box">
+                <i class="fas fa-plug join-icon"></i>
+                <h3 class="join-title">Comienza a jugar ahora</h3>
+                <p class="join-subtitle">Tres pasos para unirte a la familia ZentriX</p>
+
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <span>Abre Minecraft</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <span>Agrega el servidor <strong></strong></span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <span>¡Disfruta y reclama tu kit!</span>
+                    </div>
+                </div>
+
+                <div class="join-actions">
+                    <button class="btn btn-primary" id="footerCopyBtn">
+                        <i class="fas fa-copy"></i> Copiar IP
+                    </button>
+                    <button class="btn btn-outline" id="discordBtn">
+                        <i class="fab fa-discord"></i> Discord Oficial
+                    </button>
+                </div>
+
+                <p class="gift-text">
+                    <i class="fas fa-gift"></i> Código de bienvenida:
+                    <strong style="color: var(--purple);">ZENTRIX2026</strong>
+                    — Canjea tu recompensa inicial
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3 style="font-size: 1.4rem; background: linear-gradient(135deg, #fff, var(--purple-light)); background-clip: text; -webkit-background-clip: text; color: transparent;">
+                    ZentriX
+                </h3>
+                <p>Servidor premium con la mejor experiencia multiplayer. Calidad y comunidad desde 2026.</p>
+            </div>
+
+            <div class="footer-links">
+                <h5>Navegación</h5>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#caracteristicas">Características</a></li>
+                    <li><a href="#modos">Modos</a></li>
+                    <li><a href="#unirse">Conectar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h5>Legal</h5>
+                <ul>
+                    <li><a href="#">Términos de servicio</a></li>
+                    <li><a href="#">Política de privacidad</a></li>
+                    <li><a href="#">Código de conducta</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-social">
+                <h5>Redes sociales</h5>
+                <div class="social-icons">
+                    <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p><i class="fas fa-envelope"></i> soporte@zentrixmc.net</p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 ZentriX - Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const ipText = "play.zentrixmc.net";
+    const copyFeedback = document.getElementById('copyFeedback');
+
+    async function copyIP() {
+        try {
+            await navigator.clipboard.writeText(ipText);
+            if (copyFeedback) {
+                copyFeedback.textContent = "✓ IP copiada correctamente.";
+                setTimeout(() => {
+                    copyFeedback.textContent = "";
+                }, 2200);
+            }
+        } catch (error) {
+            if (copyFeedback) {
+                copyFeedback.textContent = "✕ No se pudo copiar automáticamente. IP: " + ipText;
+            } else {
+                alert("✕ No se pudo copiar automáticamente. IP: " + ipText);
+            }
+        }
+    }
+
+    const copyBtn = document.getElementById('copyIpBtn');
+    if (copyBtn) copyBtn.addEventListener('click', copyIP);
+
+    const footerCopy = document.getElementById('footerCopyBtn');
+    if (footerCopy) footerCopy.addEventListener('click', copyIP);
+
+    function updateOnlineCount() {
+        const counterEl = document.getElementById('onlinePlayers');
+        if (counterEl) {
+            const randomPlayers = Math.floor(Math.random() * (195 - 45 + 1) + 45);
+            counterEl.textContent = randomPlayers;
+        }
+    }
+
+    updateOnlineCount();
+    setInterval(updateOnlineCount, 30000);
+
+    const discordBtnFooter = document.getElementById('discordBtn');
+    if (discordBtnFooter) {
+        discordBtnFooter.addEventListener('click', () => {
+            window.open('https://discord.gg/C5shH3rvWr', '_blank');
+        });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === "#" || targetId === "") return;
+            const target = document.querySelector(targetId);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                if (window.innerWidth <= 860) {
+                    closeMenu();
+                }
+            }
+        });
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const menuOverlay = document.getElementById('menuOverlay');
+
+    function openMenu() {
+        navLinks.classList.add('active');
+        menuOverlay.classList.add('active');
+        document.body.classList.add('menu-open');
+        menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+    }
+
+    function closeMenu() {
+        navLinks.classList.remove('active');
+        menuOverlay.classList.remove('active');
+        document.body.classList.remove('menu-open');
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+    }
+
+    function toggleMenu() {
+        if (navLinks.classList.contains('active')) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    }
+
+    if (menuToggle) {
+        menuToggle.addEventListener('click', toggleMenu);
+    }
+
+    if (menuOverlay) {
+        menuOverlay.addEventListener('click', closeMenu);
+    }
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 860) {
+            closeMenu();
+        }
+    });
+</script>
+
+</body>
+</html>
